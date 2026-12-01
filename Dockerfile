@@ -1,5 +1,5 @@
 # docker buildx build --platform linux/amd64,linux/arm64 . -t websmurf/tauri-builder:1.3.0 --push
-ARG NODE_VERSION=24.11.0
+ARG NODE_VERSION=26.14.0
 ARG BUN_VERSION=1.4.5
 
 FROM oven/bun:${BUN_VERSION}-debian AS bun
