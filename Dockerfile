@@ -1,5 +1,8 @@
-# docker buildx build --platform linux/amd64,linux/arm64 . -t websmurf/tauri-builder:1.1.0 --push
-ARG NODE_VERSION=24.11.0
+# docker buildx build --platform linux/amd64,linux/arm64 . -t websmurf/tauri-builder:1.3.0 --push
+ARG NODE_VERSION=26.14.0
+ARG BUN_VERSION=1.4.5
+
+FROM oven/bun:${BUN_VERSION}-debian AS bun
 
 FROM node:${NODE_VERSION}-bookworm-slim
 
@@ -14,6 +17,9 @@ RUN apt-get -qq -y update \
     && /root/.cargo/bin/cargo install --locked cargo-xwin \
     # clean up
     && apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 
 ENTRYPOINT []
 CMD ["bash"]
